@@ -6,6 +6,29 @@
     background-color: var(--pure-white)
 }
 
+.gallery-wall h2
+{
+    width: 80%;
+    height: auto;
+
+    text-align: left;
+    font-family: var(--fancy), system-ui;
+    font-size: var(--title-size);
+    color: var(--tan)
+}
+
+.gallery-wall h3
+{
+    width: 80%;
+    padding-bottom: 2%;
+    height: auto;
+    text-align: left;
+
+    font-family: var(--notfancy), system-ui;
+    font-size: var(--smoll-size);
+    color: var(--tan)
+}
+
 .gallery-top
 {
     display: flex;
@@ -44,11 +67,13 @@
     justify-content: flex-start;
 
     width: 80%;
-    padding: 1%;
 
     background-color: rgba(255, 255, 255, 0.2);
 
     border-radius: 30px;
+
+
+    margin-bottom: 7%;
 }
 
 .gallery-container button
@@ -64,6 +89,17 @@
     .gallery-top
     {
         padding: 0;
+    }
+
+    gallery-wall h3 {
+        width: 80%;
+        padding-bottom: 1%;
+        height: auto;
+        text-align: left;
+
+        font-family: var(--notfancy), system-ui;
+        font-size: var(--smoll-size);
+        color: var(--tan)
     }
 
     .gallery-wall

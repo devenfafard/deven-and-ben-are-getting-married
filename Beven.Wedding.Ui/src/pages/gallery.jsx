@@ -13,6 +13,9 @@ const Gallery = () =>
     const modules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp}', { eager: true });
     const images = Object.values(modules).map(module => module.default);
 
+    const norco = import.meta.glob('../assets/gallery/norco/*.{jpg,jpeg,png,webp}', { eager: true });
+    const norcoImages = Object.values(norco).map(module => module.default);
+
     function SetImageIndex(index)
     {
         if (index < 0)
@@ -42,15 +45,27 @@ const Gallery = () =>
 
     return (
         <div className="gallery">
-            <GalleryPopUp showPopup={showGalleryPopUp} closePopup={() => setShowGalleryPopUp(false)} image={images[imageIndex]}
-                          currentIndex={imageIndex} maxIndex={images.length} arrowPrev={() => SetImageIndex(imageIndex-1)} arrowNext={() => SetImageIndex(imageIndex+1)} />
+            <GalleryPopUp showPopup={showGalleryPopUp} closePopup={() => setShowGalleryPopUp(false)} image={norcoImages[imageIndex]}
+                          currentIndex={imageIndex} maxIndex={norcoImages.length} arrowPrev={() => SetImageIndex(imageIndex-1)} arrowNext={() => SetImageIndex(imageIndex+1)} />
             <div className="gallery-top">
                 <h1>Gallery</h1>
             </div>
 
             <div className="gallery-wall">
                 <Wave isMirror={false}/>
+                <h2>Where We Met</h2>
+                <h3>Ben and Deven met at Norco College in 2014. They were once co-presidents of the Student Game Development Club.</h3>
+                <h3>They both had a crush on each other at the time, but were too chicken to tell the other person. Look at them now!</h3>
+                <div className="gallery-container">
+                    {norcoImages.map((image, index) =>
+                        (
+                            <ImageButton onClick={() => openGalleryPopup(index)} image={image}/>
+                        ))}
+                </div>
 
+                <h2>Our Engagement</h2>
+                <h3>After Ben's original engagement plans had to be cancelled, they planned our engagement together in one evening. Inspired by Deven's ancient Pinterest board, Ben proposed in front of Deven's favorite ride at Disneyland.</h3>
+                <h3> Fun fact: Deven did her own nails and photos were taken by a very sweet bystander!</h3>
                 <div className="gallery-container">
                     {images.map((image, index) =>
                         (

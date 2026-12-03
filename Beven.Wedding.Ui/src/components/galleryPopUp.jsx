@@ -6,6 +6,7 @@ import CloseButton from "../assets/CloseButton.png";
 import ArrowLeft from "../assets/Arrow-left.png";
 import ArrowRight from "../assets/Arrow-right.png";
 
+
 const GalleryPopUp = ({showPopup, closePopup, image, currentIndex, maxIndex, arrowPrev, arrowNext}) =>
 {
     if(!showPopup) {return null}

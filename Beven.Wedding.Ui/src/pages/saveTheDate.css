@@ -117,7 +117,7 @@
 
     height: auto;
 
-    padding-bottom: 8%;
+    padding-bottom: 15%;
 
     font-family: var(--notfancy), system-ui;
     width: 100%;
@@ -145,7 +145,7 @@
     justify-content: center;
 
     height: auto;
-    padding-bottom: 10%;
+    padding-bottom: 15%;
 }
 
 .saveTheDate-faqContainer-right li, a:link, a:visited

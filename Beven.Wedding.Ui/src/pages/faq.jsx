@@ -13,7 +13,7 @@ const Faq = ({partyInfo, setRecPopup}) =>
             <div className="faq-top">
                 <div className="faq-line">
                     <h1>Frequently Asked Questions</h1>
-                    <h2>Don't see your question here? Send us an email!</h2>
+                    <h2>Don't see your question here? Let us know!</h2>
                 </div>
             </div>
 
@@ -21,7 +21,7 @@ const Faq = ({partyInfo, setRecPopup}) =>
                 <Wave/>
                 <div className="faq-content-section-group">
                     <div className="faq-content-section-question">Where do I get a passcode?</div>
-                    <div className="faq-content-section-answer">We have sent your personalized passcode to you via text or email.</div>
+                    <div className="faq-content-section-answer">We have sent your personalized passcode to you via email.</div>
 
                     <div className="faq-content-section-question">What do I do if I forgot my passcode?</div>
                     <div className="faq-content-section-answer"><a href={null} onClick={() => setRecPopup(true)}>Click here!</a></div>

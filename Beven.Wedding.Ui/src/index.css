@@ -91,6 +91,7 @@ body
 li
 {
   color: var(--light-red);
+  cursor: pointer;
 }
 
 a:link
@@ -110,6 +111,7 @@ button
   font-family: var(--notfancy), system-ui;
   font-size: var(--smoll-size);
   align-self: center;
+  cursor:pointer;
 }
 
 .loader {
