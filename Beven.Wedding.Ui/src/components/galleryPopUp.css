@@ -28,10 +28,9 @@
     justify-content: center;
     flex-wrap: wrap;
 
-    height: 90%;
-    width: auto;
+    height: auto;
+    width: 90%;
     border-radius: 30px;
-    aspect-ratio: 1;
 
     background-color: rgba(15,15,15);
 }
@@ -47,6 +46,7 @@
 .closeGallery button
 {
     width: 8%;
+    margin: 2% 5%;
 }
 
 .gallery-image
@@ -71,33 +71,38 @@
 
 .arrow-left
 {
-    height: 15%;
+    height: 10%;
     aspect-ratio: 1;
 }
 
 .arrow-right
 {
-    height: 15%;
+    height: 10%;
     aspect-ratio: 1;
 }
 
-@media screen and (max-width: 1080px)
+@media (min-width: 768px)
 {
     .imageContainer
     {
-        height: auto;
-        width: 90%;
+        height: 95%;
+        width: auto;
     }
 
     .arrow-left
     {
-        height: 10%;
+        height: 15%;
         aspect-ratio: 1;
     }
 
     .arrow-right
     {
-        height: 10%;
+        height: 15%;
         aspect-ratio: 1;
+    }
+
+    .closeGallery button
+    {
+        margin: 1%;
     }
 }
