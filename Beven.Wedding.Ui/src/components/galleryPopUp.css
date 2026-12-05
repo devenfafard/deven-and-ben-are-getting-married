@@ -54,16 +54,25 @@
     display: flex;
     justify-content: center;
     align-content: center;
+    object-fit: cover;
 
     max-width: 100%;
     max-height: 80%;
 }
 
+.navContainer
+{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-evenly;
+    padding-bottom: 1%;
+}
+
 .imageContainer h2
 {
     color: white;
-    width: 100%;
-    margin-bottom: 2%;
+    padding: 5%;
 
     font-family: var(--notfancy) system-ui;
     font-size: var(--smoll-size);
@@ -71,33 +80,65 @@
 
 .arrow-left
 {
-    height: 10%;
+    width: 20%;
     aspect-ratio: 1;
+}
+
+.arrow-left button
+{
+    height: 100%;
+    width: 100%;
 }
 
 .arrow-right
 {
-    height: 10%;
+    width: 20%;
     aspect-ratio: 1;
+}
+
+.arrow-right button
+{
+    height: 100%;
+    width: 100%;
 }
 
 @media (min-width: 768px)
 {
     .imageContainer
     {
-        height: 95%;
-        width: auto;
+        height: 85%;
+        max-width: 80%;
+    }
+
+    .closeGallery button
+    {
+        width: 4%;
+        margin: 0;
+    }
+
+    .gallery-image
+    {
+        max-height: 70%;
+        max-width: 90%;
+    }
+
+    .navContainer
+    {
+        height: auto;
+        max-height: 20%;
+
+        justify-content: center;
     }
 
     .arrow-left
     {
-        height: 15%;
+        width: 10%;
         aspect-ratio: 1;
     }
 
     .arrow-right
     {
-        height: 15%;
+        width: 10%;
         aspect-ratio: 1;
     }
 
