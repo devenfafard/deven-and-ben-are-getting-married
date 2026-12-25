@@ -11,6 +11,7 @@ import Footer from './components/footer.jsx';
 import Home from "./pages/home.jsx";
 import Gallery from "./pages/gallery.jsx";
 import SaveTheDate from "./pages/saveTheDate.jsx";
+import EngagementParty from "./pages/engagementParty.jsx";
 import Faq from "./pages/faq.jsx";
 import Lost from "./pages/lost.jsx";
 import LoginPopUp from "./components/loginPopUp.jsx";
@@ -18,6 +19,7 @@ import RecoveryPopup from "./components/recoveryPopup.jsx";
 
 const Main = () =>
 {
+
     const [partyInfo, setPartyInfo] = useState({
         defconLevel: 0,
         safeDisplayName: ""
@@ -134,7 +136,6 @@ const Main = () =>
     const [showRecSuccess, setShowRecSuccess] = useState(false);
     const [showRecError, setShowRecError] = useState(false);
 
-
     function SetLoginPopup(val)
     {
         setLoginPopup(val);
@@ -174,6 +175,7 @@ const Main = () =>
                 <Route path="/" element={<Home partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} />}/>
                 <Route path="/gallery" element={<Gallery/>}/>
                 <Route path="/save-the-date" element={partyInfo.defconLevel > 0 ? <SaveTheDate/> : <Lost setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
+                <Route path="/engagement-party" element={partyInfo.defconLevel > 0 ? <EngagementParty/> : <Lost setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
                 <Route path="/faq" element={<Faq partyInfo={partyInfo} setRecPopup={SetRecPopup}/>}/>
                 <Route path="*" element={<Lost setLoginPopup={()=>{}} showLogin={false}/>}/>
             </Routes>

@@ -21,6 +21,22 @@
   --black: #23221D;
   --transparent-black: rgba(15,15,15,0.6);
 
+  --gta-dark-blue: #181937;
+  --gta-dark-light: #41386e;
+  --gta-dark-dark: #231637;
+  --gta-purple: #4e527f;
+  --gta-blue: #49547e;
+  --gta-pink: #e578a4;
+  --gta-purk: #cc78a1;
+  --gta-pink-text: #ffc5b8;
+  --gta-yellow-text: #fff9cb;
+  --gta-yorange: #f5b771;
+  --probably-the-color-of-ignacios-fav-pokemon: #0f0c1a;
+
+  --gta-dark-gradient: linear-gradient(189deg, #2d1f36 0.55%, #1e1728 30.38%, #16111f 65.19%, #0f0c1a 100%);
+  --gta-pink-gradient: radial-gradient(62.79% 100% at 50% 0%, #ffdf80 0%, #f4717c 50%, #e963c7 100%);
+
+  --gta-header: "Oswald";
   --fancy: "Agbalumo";
   --notfancy: "Alata";
   --header: "Momo Trust Display";
