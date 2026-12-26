@@ -2,7 +2,7 @@
 {
     width: 100%;
     height: auto;
-    background: var(--gta-dark-gradient) !important;
+    background: var(--gta-dark-gradient);
 }
 
 .footer
@@ -26,12 +26,12 @@
 
 .engagementParty-landing
 {
-    background: url("../assets/BenDevenTheEngagement_GTAVI.png") no-repeat fixed;
+    background: url("../assets/gta.png") no-repeat fixed;
     background-position-x: center;
     background-position-y: top;
     background-size: cover;
 
-    height: 900px;
+    height: 800px;
 }
 
 .engagementParty-intro h2
@@ -190,6 +190,16 @@
 
 @media screen and (min-width: 768px)
 {
+    .engagementParty-landing
+    {
+        background: url("../assets/BenDevenTheEngagement_GTAVI.png") no-repeat fixed;
+        background-position-x: center;
+        background-position-y: top;
+        background-size: cover;
+
+        height: 900px;
+    }
+
     .engagementParty-intro
     {
         background:  linear-gradient(var(--gta-dark-dark), var(--gta-dark-blue));

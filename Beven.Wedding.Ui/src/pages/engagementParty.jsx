@@ -1,7 +1,6 @@
 import React, {useEffect} from "react";
 import './engagementParty.css';
 import Wave from '../components/wave.jsx';
-import InfoCard from "../components/infoCard.jsx";
 
 const EngagementParty = () =>
 {
@@ -52,7 +51,6 @@ const EngagementParty = () =>
                     <h3>We got you covered. Check out the official Leonida state tourism page to learn about all the unique areas and characters that make the Goodtime State a place to remember.</h3>
                     <button className={"info-button"} onClick={() => openTab('https://www.rockstargames.com/VI/only-in-leonida')}>VISIT LEONIDA HOME</button>
                 </div>
-
             </div>
         </div>
     )
