@@ -1,5 +1,4 @@
 ﻿using System.Text.Json.Serialization;
-using beven.wedding.functions.Domain.Definitions;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Storage;
 
@@ -22,13 +21,13 @@ public record PersonEntity: EntityBase
         RowKey       = firstName;
     }
 
-    public required string FirstName  { get; init; } = Constants.INVALID_STRING;
-    public required string LastName   { get; init; } = Constants.INVALID_STRING;
-    public required string GroupAlias { get; init; } = Constants.INVALID_STRING;
-    public required string DefconLevel { get; init; } = Constants.INVALID_STRING;
+    public required string FirstName  { get; init; } = Constants.InvalidString;
+    public required string LastName   { get; init; } = Constants.InvalidString;
+    public required string GroupAlias { get; init; } = Constants.InvalidString;
+    public required string DefconLevel { get; init; } = Constants.InvalidString;
     
     // Optional fields
-    public string EmailAddress   { get; init; } = Constants.INVALID_STRING;
-    public string MailingAddress { get; init; } = Constants.INVALID_STRING;
-    public string PhoneNumber    { get; init; } = Constants.INVALID_STRING;
+    public string EmailAddress   { get; init; } = Constants.InvalidString;
+    public string MailingAddress { get; init; } = Constants.InvalidString;
+    public string PhoneNumber    { get; init; } = Constants.InvalidString;
 }

@@ -5,11 +5,11 @@ namespace beven.wedding.functions.Infrastructure.Email.Data;
 
 public class EmailContentData : INullableObject
 {
-    public string Subject { get; init; } = Constants.INVALID_STRING;
-    public string PlainTextBody { get; init; } = Constants.INVALID_STRING;
-    public string HtmlBody { get; init; } = Constants.INVALID_STRING;
-    public string PasscodePlaceholder { get; init; } = Constants.INVALID_STRING;
-    public string FirstNamePlaceholder { get; init; } = Constants.INVALID_STRING;
+    public string Subject { get; init; } = Constants.InvalidString;
+    public string PlainTextBody { get; init; } = Constants.InvalidString;
+    public string HtmlBody { get; init; } = Constants.InvalidString;
+    public string PasscodePlaceholder { get; init; } = Constants.InvalidString;
+    public string FirstNamePlaceholder { get; init; } = Constants.InvalidString;
 
     [JsonIgnore] public static EmailContentData NullObject { get; } = new() { IsNullObject = false };
 

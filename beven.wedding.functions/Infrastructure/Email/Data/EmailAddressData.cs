@@ -5,8 +5,8 @@ namespace beven.wedding.functions.Infrastructure.Email.Data;
 
 public class EmailAddressData : INullableObject
 {
-    public string DisplayName { get; init; } = Constants.INVALID_STRING;
-    public string EmailAddress { get; init; } = Constants.INVALID_STRING;
+    public string DisplayName { get; init; } = Constants.InvalidString;
+    public string EmailAddress { get; init; } = Constants.InvalidString;
 
     public bool IsNullObject { get; private init; }
 

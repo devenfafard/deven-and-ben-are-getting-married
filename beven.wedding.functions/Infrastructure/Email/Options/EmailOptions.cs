@@ -4,7 +4,7 @@ namespace beven.wedding.functions.Infrastructure.Email.Options;
 
 public class EmailOptions
 {
-    public string ConnectionString { get; init; } = Constants.INVALID_STRING;
-    public string Sender { get; init; } = Constants.INVALID_STRING;
+    public string ConnectionString { get; init; } = Constants.InvalidString;
+    public string Sender { get; init; } = Constants.InvalidString;
     public EmailContentData PasscodeRequestEmailContent { get; init; } = EmailContentData.NullObject;
 }

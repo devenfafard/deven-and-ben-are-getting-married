@@ -5,7 +5,6 @@ using beven.wedding.functions.Domain.Person;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Api;
 using beven.wedding.functions.Infrastructure.Email;
-using beven.wedding.functions.Infrastructure.Email.Options;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
@@ -13,12 +12,9 @@ using Microsoft.Extensions.Logging;
 
 namespace beven.wedding.functions.Functions.Passcode;
 
-public class PasscodeHttpFunction(
-    ILogger<PasscodeHttpFunction> logger,
-    PasscodeRequestDtoValidator validator,
+public class PasscodeHttpFunction(ILogger<PasscodeHttpFunction> logger, PasscodeRequestDtoValidator validator, 
     PersonRepository repository,
-    EmailOperationClient client,
-    EmailOptions options, EmailContentMapper mapper)
+    EmailOperationClient client, EmailContentMapper mapper)
     : BaseController
 {
     [Function(nameof(PasscodeHttpFunction))]
@@ -30,15 +26,15 @@ public class PasscodeHttpFunction(
 
         await request.Body.CopyToAsync(memoryStream);
 
-        memoryStream.Position = Constants.START_OF_STREAM;
+        memoryStream.Position = Constants.StartOfStream;
 
         var deserializedPasscodeRequestDto = await JsonSerializer.DeserializeAsync<PasscodeRequestDto>(memoryStream);
 
         if (deserializedPasscodeRequestDto is null)
         {
-            logger.LogWarning(Constants.INVALID_REQUEST_MESSAGE);
+            logger.LogWarning(Constants.InvalidRequestMessage);
 
-            return BadRequestResponse([Constants.INVALID_REQUEST_MESSAGE]);
+            return BadRequestResponse([Constants.InvalidRequestMessage]);
         }
 
         var validationResult = await validator.ValidateAsync(deserializedPasscodeRequestDto);

@@ -4,14 +4,16 @@ namespace beven.wedding.functions.Infrastructure;
 
 public static class Constants
 {
-    public const int    START_OF_STREAM = 0;
-    public const string INVALID_STRING  = "";
+    public const  int            StartOfStream         = 0;
+    public const  string         InvalidString         = "";
+    public const  int            InvalidInteger        = -1;
+    public static DateTime       InvalidDateTime       = new DateTime(1601, 1, 1);
     
     public static IEnumerable<string> InvalidStringEnumerable => [];
 
     // Error messages
-    public const string NO_SAFEGUARD_MESSAGE = "Cannot determine safeguard from request body";
-    public const string INVALID_REQUEST_MESSAGE = "Cannot determine required fields from request body";
+    public const string NoSafeguardMessage = "Cannot determine safeguard from request body";
+    public const string InvalidRequestMessage = "Cannot determine required fields from request body";
 
     // Environment constants
     public static readonly string CurrentEnvironment = 
@@ -22,9 +24,6 @@ public static class Constants
     
     // App constants
     public static string AppTitle => $"{nameof(beven)}.{nameof(wedding)}.{nameof(functions)}";
-    
-    // File extensions
-    public const string JSON_EXTENSION = ".json";
     
     // Validation constants
     /*

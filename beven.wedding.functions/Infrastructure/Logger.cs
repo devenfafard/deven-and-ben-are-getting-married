@@ -13,11 +13,11 @@ public static class Logger
    {
       var configuration = Constants.IsProduction
          ? new ConfigurationBuilder()
-            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.INVALID_STRING)
+            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.InvalidString)
             .AddJsonFile($"{ConfigurationFile}.json", Required)
             .Build()
          : new ConfigurationBuilder()
-            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.INVALID_STRING)
+            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.InvalidString)
             .AddJsonFile($"{ConfigurationFile}.json", Required)
             .AddJsonFile($"{ConfigurationFile}.{Constants.CurrentEnvironment}.json", Required)
             .Build();

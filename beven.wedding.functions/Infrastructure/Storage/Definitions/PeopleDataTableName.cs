@@ -2,5 +2,8 @@
 
 public enum PeopleDataTableName
 {
-    InviteList
+    Unknown = 0, 
+    InviteList,
+    EngagementPartyResponses,
+    Wedding
 }
