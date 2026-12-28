@@ -1,3 +1,4 @@
+using beven.wedding.functions.Domain;
 using beven.wedding.functions.Domain.Rsvp;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -20,7 +21,8 @@ public static class RsvpServices
 
     private static void AddValidators()
     {
-        _services.AddTransient<RsvpResponseAsyncValidator>();
+        _services.AddTransient<RsvpResponseAsyncValidator>()
+                 .AddTransient<PersonValidatorService>();
     }
 
     private static void AddRepositories()
