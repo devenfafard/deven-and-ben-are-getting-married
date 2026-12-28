@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using beven.wedding.functions.Domain.Definitions;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Storage;
 
@@ -23,10 +24,10 @@ public record RsvpEntity : EntityBase
         RowKey       = firstName;
     }
 
-    public required string   FirstName              { get; init; } = Constants.InvalidString;
-    public required string   GroupAlias             { get; init; } = Constants.InvalidString;
-    public required string   WeddingEventSerialized { get; init; } = Constants.InvalidString;
-    public required int      PlusOneCount           { get; init; } = Constants.InvalidInteger;
-    public required bool     AttendingEvent         { get; init; }
-    public required DateTime LastUpdated            { get; init; } = Constants.InvalidDateTime;
+    public required string       FirstName      { get; init; } = Constants.InvalidString;
+    public required string       GroupAlias     { get; init; } = Constants.InvalidString;
+    public required WeddingEvent WeddingEvent   { get; init; } = WeddingEvent.Unknown;
+    public required int          PlusOneCount   { get; init; } = Constants.InvalidInteger;
+    public required bool         AttendingEvent { get; init; }
+    public required DateTime     LastUpdated    { get; init; } = Constants.InvalidDateTime;
 }

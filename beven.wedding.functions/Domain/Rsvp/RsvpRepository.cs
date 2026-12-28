@@ -8,7 +8,7 @@ public class RsvpRepository(TableStorageClientProvider<PeopleDataTableName> clie
 {
     private readonly TableClient _tableClient = client.GetTableOrThrow(PeopleDataTableName.EngagementPartyResponses);
 
-    public async Task UpdateRsvp(IEnumerable<RsvpData> responses)
+    public async Task UpdateRsvp(IEnumerable<RsvpDto> responses)
     {
         var entities = responses.Select(mapper.MapToEntity);
 

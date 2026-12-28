@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Azure.Extensions.AspNetCore.Configuration.Secrets;
 using beven.wedding.functions.Functions.Defcon;
+using beven.wedding.functions.Functions.Rsvp;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Email;
 using beven.wedding.functions.Infrastructure.Security;
@@ -74,7 +75,8 @@ public static class Program
                     .AddSingleton(context.GetAzureCredential())
                     .AddInfrastructureServices()
                     .AddDefconServices()
-                    .AddEmailServices(context.Configuration);
+                    .AddEmailServices(context.Configuration)
+                    .AddRsvpServices();
             })
             .Build();
 }

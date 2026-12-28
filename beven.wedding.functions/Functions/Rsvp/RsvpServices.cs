@@ -7,7 +7,7 @@ public static class RsvpServices
 {
     private static IServiceCollection _services = null!;
 
-    public static IServiceCollection AddDefconServices(this IServiceCollection services)
+    public static IServiceCollection AddRsvpServices(this IServiceCollection services)
     {
         _services = services;
 
@@ -20,8 +20,7 @@ public static class RsvpServices
 
     private static void AddValidators()
     {
-        _services.AddTransient<RsvpDtoValidator>()
-            .AddTransient<RsvpDataValidator>();
+        _services.AddTransient<RsvpResponseAsyncValidator>();
     }
 
     private static void AddRepositories()

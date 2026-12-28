@@ -20,7 +20,7 @@ public class PersonRepository(
         return results.Select(mapper.MapEntityToData);
     }
 
-    public async Task<IEnumerable<PersonData>> GetAll()
+    public async Task<IEnumerable<PersonData>> GetAllAsync()
     {
         var results = new List<PersonEntity>();
         var queryResult = _tableClient.QueryAsync<PersonEntity>();
@@ -30,7 +30,7 @@ public class PersonRepository(
         return results.Select(mapper.MapEntityToData);
     }
 
-    public async Task<PersonData> GetPersonByFullName(string firstName, string lastName)
+    public async Task<PersonData> GetPersonByFullNameAsync(string firstName, string lastName)
     {
         var queryResult =
             await _tableClient.QueryAsync<PersonEntity>(e => e.FirstName == firstName && 
@@ -38,5 +38,12 @@ public class PersonRepository(
                 .SingleOrDefaultAsync();
 
         return mapper.MapEntityToData(queryResult);
+    }
+
+    public async Task<bool> DoesPersonExistAsync(string groupAlias, string firstName)
+    {
+        var entity = await _tableClient.GetEntityIfExistsAsync<PersonEntity>(groupAlias, firstName);
+
+        return entity.HasValue;
     }
 }

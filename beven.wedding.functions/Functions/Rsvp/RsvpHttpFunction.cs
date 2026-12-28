@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using beven.wedding.functions.Domain.Rsvp;
-using beven.wedding.functions.Domain.Safeguard;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Api;
 using Microsoft.AspNetCore.Mvc;
@@ -11,10 +11,12 @@ using Microsoft.Extensions.Logging;
 
 namespace beven.wedding.functions.Functions.Rsvp;
 
-public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger, RsvpRepository repository, RsvpDtoValidator validator) : BaseController
+public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger, RsvpRepository repository,
+                              RsvpResponseAsyncValidator asyncValidator) : BaseController
 {
+    [Function(nameof(RsvpHttpFunction))]
     public async Task<IActionResult> Run(
-        [HttpTrigger(AuthorizationLevel.Anonymous, WebRequestMethods.Http.Post, Route = nameof(Defcon))]
+        [HttpTrigger(AuthorizationLevel.Anonymous, WebRequestMethods.Http.Post, Route = nameof(Rsvp))]
         HttpRequestData request)
     {
         using var memoryStream = new MemoryStream();
@@ -23,7 +25,10 @@ public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger, RsvpRepository r
 
         memoryStream.Position = Constants.StartOfStream;
 
-        var deserializedRsvpDto = await JsonSerializer.DeserializeAsync<RsvpDto>(memoryStream);
+        var options = new JsonSerializerOptions();
+        
+        options.Converters.Add(new JsonStringEnumConverter());
+        var deserializedRsvpDto = await JsonSerializer.DeserializeAsync<RsvpResponse>(memoryStream, options);
 
         if (deserializedRsvpDto is null)
         {
@@ -32,7 +37,7 @@ public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger, RsvpRepository r
             return BadRequestResponse([Constants.InvalidRequestMessage]);
         }
 
-        var validationResult = await validator.ValidateAsync(deserializedRsvpDto);
+        var validationResult = await asyncValidator.ValidateAsync(deserializedRsvpDto);
 
         if (validationResult.IsValid is false)
             return BadRequestResponse(validationResult.Errors.Select(static e => e.ErrorMessage));

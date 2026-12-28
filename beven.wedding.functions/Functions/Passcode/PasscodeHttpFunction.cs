@@ -42,7 +42,7 @@ public class PasscodeHttpFunction(ILogger<PasscodeHttpFunction> logger, Passcode
         if (validationResult.IsValid is false)
             return BadRequestResponse(validationResult.Errors.Select(static e => e.ErrorMessage));
         
-        var result = await repository.GetPersonByFullName(
+        var result = await repository.GetPersonByFullNameAsync(
             deserializedPasscodeRequestDto.FirstName,
             deserializedPasscodeRequestDto.LastName);
         
