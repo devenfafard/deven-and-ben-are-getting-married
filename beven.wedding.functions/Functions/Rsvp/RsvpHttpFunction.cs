@@ -27,7 +27,7 @@ public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger,
             return BadRequestResponse([Constants.InvalidRequestMessage]);
         }
 
-        if (await ValidateAsync(deserializedRsvpResponse) is (false, var errors))
+        if (await ValidateAsync(deserializedRsvpResponse, request.FunctionContext) is (false, var errors))
         {
             return BadRequestResponse(errors);
         }

@@ -37,9 +37,9 @@ public class PasscodeHandler(PersonRepository personRepository,
         return email;
     }
     
-    private Dictionary<string, string> CreateTemplateArguments(PersonData personData)
+    private Dictionary<string, object?> CreateTemplateArguments(PersonData personData)
     {
-        var arguments = new Dictionary<string, string>();
+        var arguments = new Dictionary<string, object?>();
 
         arguments.Add(nameof(personData.FirstName), personData.FirstName);
         arguments.Add(nameof(personData.GroupAlias), personData.GroupAlias);

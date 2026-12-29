@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using beven.wedding.functions.Infrastructure.Common;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -33,9 +34,9 @@ public class BaseController : ControllerBase
         return BadRequest(ApiResponse<NullApiData>.WithStatusCodeAndErrors(HttpStatusCode.BadRequest, errors));
     }
 
-    private protected async Task<(bool isValid, IEnumerable<string>)> ValidateAsync<T>(T data)
+    private protected async Task<(bool isValid, IEnumerable<string>)> ValidateAsync<T>(T data, FunctionContext context)
     {
-        var validator = HttpContext.RequestServices.GetRequiredService<IValidator<T>>();
+        var validator = context.InstanceServices.GetRequiredService<IValidator<T>>();
 
         var validationResult = await validator.ValidateAsync(data);
 
@@ -48,8 +49,8 @@ public class BaseController : ControllerBase
         where TObject : INullableObject
     {
         using var memoryStream = new MemoryStream();
-        memoryStream.Position = Constants.StartOfStream;
         await requestData.Body.CopyToAsync(memoryStream);
+        memoryStream.Position = Constants.StartOfStream;
 
         return await JsonSerializer.DeserializeAsync<TObject>(memoryStream, Options);
     }

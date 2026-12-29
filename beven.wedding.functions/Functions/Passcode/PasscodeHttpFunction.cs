@@ -29,7 +29,7 @@ public class PasscodeHttpFunction(ILogger<PasscodeHttpFunction> logger,
             return BadRequestResponse([Constants.InvalidRequestMessage]);
         }
 
-        if (await ValidateAsync(deserializedPasscodeResponse) is (false, var errors)) return BadRequestResponse(errors);
+        if (await ValidateAsync(deserializedPasscodeResponse, request.FunctionContext) is (false, var errors)) return BadRequestResponse(errors);
 
         var responseData = PasscodeMapper.MapDtoToData(deserializedPasscodeResponse);
 

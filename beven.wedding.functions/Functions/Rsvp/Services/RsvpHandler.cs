@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 using Azure.Communication.Email;
 using beven.wedding.functions.Domain.Person;
 using beven.wedding.functions.Domain.Rsvp;
@@ -47,11 +49,17 @@ public class RsvpHandler(RsvpRepository rsvpRepository,
         return email;
     }
 
-    private Dictionary<string, string> CreateTemplateArguments(RsvpData rsvpData)
+    private Dictionary<string, object?> CreateTemplateArguments(RsvpData rsvpData)
     {
-        var arguments = new Dictionary<string, string>();
+        var arguments = new Dictionary<string, object?>();
 
         arguments.Add(nameof(rsvpData.FirstName), rsvpData.FirstName);
+        arguments.Add(nameof(rsvpData.WeddingEvent),
+            rsvpData.WeddingEvent.GetType()
+                .GetMember(rsvpData.WeddingEvent.ToString()).First().GetCustomAttribute<DisplayAttribute>().Name ?? rsvpData.WeddingEvent.ToString());
+        arguments.Add(nameof(rsvpData.AttendingEvent), rsvpData.AttendingEvent ? "Yes" : "No");
+        arguments.Add(nameof(rsvpData.PlusOneCount), rsvpData.PlusOneCount);
+        arguments.Add(nameof(rsvpData.LastUpdated), rsvpData.LastUpdated.ToLocalTime());
 
         return arguments;
     }

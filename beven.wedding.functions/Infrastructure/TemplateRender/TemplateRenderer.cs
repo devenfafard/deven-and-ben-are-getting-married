@@ -5,7 +5,7 @@ namespace beven.wedding.functions.Infrastructure.TemplateRender;
 
 public static class TemplateRenderer
 {
-    public static string RenderTemplate(string templateString, Dictionary<string, string> arguments)
+    public static string RenderTemplate(string templateString, Dictionary<string, object?> arguments)
     {
         var scriptObject = new ScriptObject();
         foreach (var (key, value) in arguments)
@@ -18,6 +18,6 @@ public static class TemplateRenderer
         
         var template = Template.Parse(templateString);
 
-        return template.Render(new TemplateContext());
+        return template.Render(context);
     }
 }
