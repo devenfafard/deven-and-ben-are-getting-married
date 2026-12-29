@@ -1,11 +1,13 @@
 ﻿using System.Reflection;
 using Azure.Extensions.AspNetCore.Configuration.Secrets;
 using beven.wedding.functions.Functions.Defcon;
+using beven.wedding.functions.Functions.Passcode;
 using beven.wedding.functions.Functions.Rsvp;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Email;
 using beven.wedding.functions.Infrastructure.Security;
 using beven.wedding.functions.Infrastructure.Storage;
+using beven.wedding.functions.Infrastructure.TemplateRender;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -74,6 +76,7 @@ public static class Program
                 services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly(), ServiceLifetime.Transient)
                     .AddSingleton(context.GetAzureCredential())
                     .AddInfrastructureServices()
+                    .AddPasscodeServices()
                     .AddDefconServices()
                     .AddEmailServices(context.Configuration)
                     .AddRsvpServices();

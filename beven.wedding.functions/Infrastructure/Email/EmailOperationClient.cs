@@ -6,13 +6,11 @@ namespace beven.wedding.functions.Infrastructure.Email;
 
 public class EmailOperationClient(EmailOptions options)
 {
-    public async Task<EmailSendOperation> SendAsync(EmailMessage message)
+    public async Task SendAsync(EmailMessage message)
     {
         var client = GetClient();
 
-        var operation = await client.SendAsync(WaitUntil.Completed, message);
-
-        return operation;
+        await client.SendAsync(WaitUntil.Completed, message);
     }
 
     private EmailClient GetClient() => new(options.ConnectionString);

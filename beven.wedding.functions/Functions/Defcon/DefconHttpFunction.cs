@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 namespace beven.wedding.functions.Functions.Defcon;
 
 public class DefconHttpFunction(ILogger<DefconHttpFunction> logger,
-                                SafeguardDtoValidator validator,
+                                SafeguardResponseValidator validator,
                                 PersonRepository repository)
     : BaseController
 {
@@ -27,7 +27,7 @@ public class DefconHttpFunction(ILogger<DefconHttpFunction> logger,
 
         memoryStream.Position = Constants.StartOfStream;
 
-        var deserializedSafeguardDto = await JsonSerializer.DeserializeAsync<SafeguardDto>(memoryStream);
+        var deserializedSafeguardDto = await JsonSerializer.DeserializeAsync<SafeguardResponse>(memoryStream);
 
         if (deserializedSafeguardDto is null)
         {

@@ -14,23 +14,17 @@ public static class DefconServices
         
         AddValidators();
         AddRepositories();
-        AddMappers();
         
         return services;
     }
 
     private static void AddValidators()
     {
-        _services.AddTransient<SafeguardDtoValidator>();
+        _services.AddTransient<SafeguardResponseValidator>();
     }
 
     private static void AddRepositories()
     {
         _services.AddTransient<PersonRepository>();
-    }
-
-    private static void AddMappers()
-    {
-        _services.AddTransient<PersonMapper>();
     }
 }

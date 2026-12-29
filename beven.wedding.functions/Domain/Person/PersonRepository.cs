@@ -4,9 +4,7 @@ using beven.wedding.functions.Infrastructure.Storage.Definitions;
 
 namespace beven.wedding.functions.Domain.Person;
 
-public class PersonRepository(
-    TableStorageClientProvider<PeopleDataTableName> client,
-    PersonMapper mapper)
+public class PersonRepository(TableStorageClientProvider<PeopleDataTableName> client)
 {
     private readonly TableClient _tableClient = client.GetTableOrThrow(PeopleDataTableName.InviteList);
 
@@ -17,7 +15,7 @@ public class PersonRepository(
 
         await foreach (var page in queryResult.AsPages()) results.AddRange(page.Values);
 
-        return results.Select(mapper.MapEntityToData);
+        return results.Select(PersonMapper.MapEntityToData);
     }
 
     public async Task<IEnumerable<PersonData>> GetAllAsync()
@@ -27,7 +25,7 @@ public class PersonRepository(
 
         await foreach (var page in queryResult.AsPages()) results.AddRange(page.Values);
 
-        return results.Select(mapper.MapEntityToData);
+        return results.Select(PersonMapper.MapEntityToData);
     }
 
     public async Task<PersonData> GetPersonByFullNameAsync(string firstName, string lastName)
@@ -37,7 +35,17 @@ public class PersonRepository(
                                                              e.LastName == lastName)
                 .SingleOrDefaultAsync();
 
-        return mapper.MapEntityToData(queryResult);
+        return PersonMapper.MapEntityToData(queryResult);
+    }
+    
+    public async Task<PersonData> GetPersonAsync(string groupAlias, string firstName)
+    {
+        var queryResult =
+            await _tableClient.GetEntityIfExistsAsync<PersonEntity>(groupAlias, firstName);
+        
+        return (queryResult.HasValue && queryResult.Value is not null) 
+            ? PersonMapper.MapEntityToData(queryResult.Value) 
+            : PersonData.NullObject;
     }
 
     public async Task<bool> DoesPersonExistAsync(string groupAlias, string firstName)

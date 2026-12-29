@@ -1,14 +1,56 @@
 ﻿using System.Net;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using beven.wedding.functions.Infrastructure.Common;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Azure.Functions.Worker.Http;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace beven.wedding.functions.Infrastructure.Api;
 
-public class BaseController: ControllerBase
+public class BaseController : ControllerBase
 {
-    private protected IActionResult OkResponse() => Ok(ApiResponse<NullApiData>.WithNullData());
-    
-    private protected IActionResult OkResponse<T>(T data) => Ok(ApiResponse<T>.WithData(data));
-    
-    private protected IActionResult BadRequestResponse(IEnumerable<string> errors) =>
-        BadRequest(ApiResponse<NullApiData>.WithStatusCodeAndErrors(HttpStatusCode.BadRequest, errors));
+    private static readonly (bool, IEnumerable<string>) ValidResult = (true, []);
+
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    private protected IActionResult OkResponse()
+    {
+        return Ok(ApiResponse<NullApiData>.WithNullData());
+    }
+
+    private protected IActionResult OkResponse<T>(T data)
+    {
+        return Ok(ApiResponse<T>.WithData(data));
+    }
+
+    private protected IActionResult BadRequestResponse(IEnumerable<string> errors)
+    {
+        return BadRequest(ApiResponse<NullApiData>.WithStatusCodeAndErrors(HttpStatusCode.BadRequest, errors));
+    }
+
+    private protected async Task<(bool isValid, IEnumerable<string>)> ValidateAsync<T>(T data)
+    {
+        var validator = HttpContext.RequestServices.GetRequiredService<IValidator<T>>();
+
+        var validationResult = await validator.ValidateAsync(data);
+
+        return validationResult.IsValid
+            ? ValidResult
+            : (false, validationResult.Errors.Select(static e => e.ErrorMessage));
+    }
+
+    private protected async Task<TObject?> DeserializeHttpRequestIntoObjectAsync<TObject>(HttpRequestData requestData)
+        where TObject : INullableObject
+    {
+        using var memoryStream = new MemoryStream();
+        memoryStream.Position = Constants.StartOfStream;
+        await requestData.Body.CopyToAsync(memoryStream);
+
+        return await JsonSerializer.DeserializeAsync<TObject>(memoryStream, Options);
+    }
 }

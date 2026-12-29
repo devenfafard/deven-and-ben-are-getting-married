@@ -1,4 +1,5 @@
-﻿using Azure.Identity;
+﻿using System.Text.Json;
+using Azure.Identity;
 using beven.wedding.functions.Infrastructure.Storage;
 using beven.wedding.functions.Infrastructure.Storage.Definitions;
 using Microsoft.Extensions.DependencyInjection;

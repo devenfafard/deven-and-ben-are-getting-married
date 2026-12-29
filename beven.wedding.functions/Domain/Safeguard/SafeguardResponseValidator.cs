@@ -1,13 +1,11 @@
 ﻿using beven.wedding.functions.Infrastructure;
 using FluentValidation;
-using JetBrains.Annotations;
 
 namespace beven.wedding.functions.Domain.Safeguard;
 
-[UsedImplicitly]
-public class SafeguardDtoValidator: AbstractValidator<SafeguardDto>
+public class SafeguardResponseValidator: AbstractValidator<SafeguardResponse>
 {
-    public SafeguardDtoValidator()
+    public SafeguardResponseValidator()
     {
         RuleFor(static s => s.Data)
             .NotEmpty()

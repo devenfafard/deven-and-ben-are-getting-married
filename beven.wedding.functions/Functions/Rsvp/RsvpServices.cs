@@ -1,5 +1,6 @@
 using beven.wedding.functions.Domain;
 using beven.wedding.functions.Domain.Rsvp;
+using beven.wedding.functions.Functions.Rsvp.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace beven.wedding.functions.Functions.Rsvp;
@@ -12,26 +13,11 @@ public static class RsvpServices
     {
         _services = services;
 
-        AddValidators();
-        AddRepositories();
-        AddMappers();
+        _services.AddTransient<RsvpResponseAsyncValidator>()
+                 .AddTransient<PersonValidatorService>()
+                 .AddTransient<RsvpRepository>()
+                 .AddTransient<RsvpHandler>();
 
         return services;
-    }
-
-    private static void AddValidators()
-    {
-        _services.AddTransient<RsvpResponseAsyncValidator>()
-                 .AddTransient<PersonValidatorService>();
-    }
-
-    private static void AddRepositories()
-    {
-        _services.AddTransient<RsvpRepository>();
-    }
-
-    private static void AddMappers()
-    {
-        _services.AddTransient<RsvpMapper>();
     }
 }

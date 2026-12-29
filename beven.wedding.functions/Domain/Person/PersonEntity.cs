@@ -1,19 +1,22 @@
 ﻿using System.Text.Json.Serialization;
+using beven.wedding.functions.Domain.Definitions;
 using beven.wedding.functions.Infrastructure;
 using beven.wedding.functions.Infrastructure.Storage;
 
 namespace beven.wedding.functions.Domain.Person;
 
-public record PersonEntity: EntityBase
+public record PersonEntity : EntityBase
 {
     [JsonConstructor]
     public PersonEntity()
     {
         // Required for deserialization.
     }
-    
-    /// <param name="groupAlias">String representation of someone's group alias. Each alias may have one or more people
-    /// assigned to it.</param>
+
+    /// <param name="groupAlias">
+    ///     String representation of someone's group alias. Each alias may have one or more people
+    ///     assigned to it.
+    /// </param>
     /// <param name="firstName">String representation of someone's first name.</param>
     public PersonEntity(string groupAlias, string firstName)
     {
@@ -21,11 +24,11 @@ public record PersonEntity: EntityBase
         RowKey       = firstName;
     }
 
-    public required string FirstName  { get; init; } = Constants.InvalidString;
-    public required string LastName   { get; init; } = Constants.InvalidString;
-    public required string GroupAlias { get; init; } = Constants.InvalidString;
-    public required string DefconLevel { get; init; } = Constants.InvalidString;
-    
+    public required string      FirstName   { get; init; } = Constants.InvalidString;
+    public required string      LastName    { get; init; } = Constants.InvalidString;
+    public required string      GroupAlias  { get; init; } = Constants.InvalidString;
+    public required DefconLevel DefconLevel { get; init; } = DefconLevel.Unknown;
+
     // Optional fields
     public string EmailAddress   { get; init; } = Constants.InvalidString;
     public string MailingAddress { get; init; } = Constants.InvalidString;

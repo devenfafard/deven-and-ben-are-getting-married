@@ -1,6 +1,8 @@
+using beven.wedding.functions.Domain;
+using beven.wedding.functions.Domain.Rsvp;
 using FluentValidation;
 
-namespace beven.wedding.functions.Domain.Rsvp;
+namespace beven.wedding.functions.Functions.Rsvp.Services;
 
 public class RsvpResponseAsyncValidator : AbstractValidator<RsvpResponse>
 {

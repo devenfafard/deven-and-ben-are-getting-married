@@ -8,17 +8,16 @@ namespace beven.wedding.functions.Infrastructure.Email;
 public static class EmailServices
 {
     private static IServiceCollection _services = null!;
-    
+
     public static IServiceCollection AddEmailServices(this IServiceCollection services,
                                                       IConfiguration configuration)
     {
         _services = services;
-     
-        _services.AddTransient<EmailOptionsValidator>()
-            .AddTransient<EmailContentMapper>();
-        
+
+        _services.AddTransient<EmailOptionsValidator>();
+
         AddOptions(configuration);
-        
+
         _services.AddSingleton<EmailOperationClient>();
 
         return _services;

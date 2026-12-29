@@ -4,17 +4,14 @@ using beven.wedding.functions.Infrastructure.Storage.Definitions;
 
 namespace beven.wedding.functions.Domain.Rsvp;
 
-public class RsvpRepository(TableStorageClientProvider<PeopleDataTableName> client, RsvpMapper mapper)
+public class RsvpRepository(TableStorageClientProvider<PeopleDataTableName> client)
 {
     private readonly TableClient _tableClient = client.GetTableOrThrow(PeopleDataTableName.EngagementPartyResponses);
 
-    public async Task UpdateRsvp(IEnumerable<RsvpDto> responses)
+    public async Task UpdateRsvpAsync(RsvpData rsvpData)
     {
-        var entities = responses.Select(mapper.MapToEntity);
+        var entity = RsvpMapper.MapDataToEntity(rsvpData);
 
-        foreach (var entity in entities)
-        {
-            await _tableClient.UpsertEntityAsync(entity);
-        }
+        await _tableClient.UpsertEntityAsync(entity);
     }
 }
