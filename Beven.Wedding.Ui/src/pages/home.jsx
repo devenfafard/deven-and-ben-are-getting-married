@@ -6,8 +6,9 @@ import {useNavigate} from "react-router-dom";
 
 import RingImage from "../assets/rings.png";
 
-const Home = ({partyInfo, setLoginPopup}) =>
+const Home = ({setCurrentPage, partyInfo, setLoginPopup}) =>
 {
+    setCurrentPage("home");
     const navigate = useNavigate();
 
     useEffect(() => {

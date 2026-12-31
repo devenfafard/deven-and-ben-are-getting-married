@@ -1,17 +1,17 @@
 .wave
 {
+    position: relative;
+    display: block;
     width: 100%;
-    height: 65px;
     z-index: 1;
-
-    transform: translateY(-99%);
+    transform: translateY(-100%);
 }
 
 .waveMirror
 {
+    position: relative;
+    display: block;
     width: 100%;
-    height: 65px;
     z-index: 1;
-
-    transform: translateY(-99%) scaleX(-1);
+    transform: translateY(-100%) scaleX(-1);
 }

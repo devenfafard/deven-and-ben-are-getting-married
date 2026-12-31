@@ -12,10 +12,34 @@
     align-items: start;
 }
 
+.footer-alt
+{
+    background:  linear-gradient(var(--gta-dark-dark) 50%, var(--gta-dark-blue));
+    fill: var(--gta-dark-dark);
+
+    height: fit-content;
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: start;
+}
+
 .footer-content
 {
     margin-top: 0;
     margin-bottom: 10%;
+}
+
+.footer-content-alt
+{
+    margin-top: 0;
+    margin-bottom: 10%;
+
+    background: var(--gta-pink-gradient);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
 }
 
 .footer p

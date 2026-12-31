@@ -5,8 +5,9 @@ import Wave from '../components/wave.jsx';
 import ImageButton from "../components/imageButton.jsx";
 import GalleryPopUp from "../components/galleryPopUp.jsx";
 
-const Gallery = () =>
+const Gallery = ({setCurrentPage}) =>
 {
+    setCurrentPage("gallery");
     const [showGalleryPopUp, setShowGalleryPopUp] = useState(false);
     const [imageIndex, setImageIndex] = useState(0);
 

@@ -2,8 +2,9 @@ import React, {useEffect} from "react";
 import './engagementParty.css';
 import Wave from '../components/wave.jsx';
 
-const EngagementParty = () =>
+const EngagementParty = ({setCurrentPage}) =>
 {
+    setCurrentPage("engagementParty");
     const openTab = url => {
         window.open(url, '_blank', 'noopener,noreferrer');
     };

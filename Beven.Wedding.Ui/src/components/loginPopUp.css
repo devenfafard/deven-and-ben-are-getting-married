@@ -77,10 +77,11 @@
 .submitButton
 {
     border-radius: 50px;
-    padding: 2%;
+    padding: 3%;
     margin: 2% 1% 2%;
     width: 30%;
     height: auto;
+    font-size: var(--smollest-size);
     background-color: var(--black);
     color: var(--pure-white);
 }
@@ -90,6 +91,7 @@
     width: 100%;
     margin: 2% 10%;
     height: auto;
+    font-size: var(--smollest-size);
 }
 
 .loginContainer input:invalid

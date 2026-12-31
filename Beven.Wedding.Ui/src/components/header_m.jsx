@@ -38,6 +38,7 @@ const Header_M = ({partyInfo = { safeDisplayName: "", defconLevel: 0}, setLoginP
                         <button onClick={() => { navigate("/")}}>Home</button>
                         <button onClick={() => { navigate("/gallery")}}>Gallery</button>
                         {partyInfo.defconLevel > 0 && <button onClick={() => { navigate("/save-the-date")}}>Save the Date</button>}
+                        {partyInfo.defconLevel > 0 && <button onClick={() => { navigate("/engagement-party")}}>Engagement Party</button>}
                         <button onClick={() => { navigate("/faq")}}>FAQ</button>
                     </div>
 

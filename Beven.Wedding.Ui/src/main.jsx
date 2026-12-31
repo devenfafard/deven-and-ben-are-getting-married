@@ -19,6 +19,24 @@ import RecoveryPopup from "./components/recoveryPopup.jsx";
 
 const Main = () =>
 {
+    const [currentPage, setCurrentPage] = useState("home");
+    function SetCurrentPage(state)
+    {
+        if(currentPage === state) return;
+
+        switch (state)
+        {
+            case "engagementParty":
+                setShowAltFooter(true);
+                break;
+
+            default:
+                setShowAltFooter(false);
+                break;
+        }
+
+        setCurrentPage(state);
+    }
 
     const [partyInfo, setPartyInfo] = useState({
         defconLevel: 0,
@@ -166,20 +184,22 @@ const Main = () =>
         useMobileHeader = true;
     }
 
+    const [showAltFooter, setShowAltFooter] = useState(false);
+
     return(
         <BrowserRouter>
             <LoginPopUp showPopup={showLoginPopup} setPopup={SetLoginPopup} onSubmit={onSubmitPasscode} showErr={showLoginError} showLoader={showLoginLoader} showRecPopup={setRecPopup}/>
             <RecoveryPopup showPopup={showRecPopup} setPopup={SetRecPopup} onSubmit={OnSubmitRecovery} showLoader={showRecLoader} showForm={showRecForm} showSuccess={showRecSuccess} showError={showRecError}/>
             {useMobileHeader ? <Header_M partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} /> : <Header partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} /> }
             <Routes>
-                <Route path="/" element={<Home partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} />}/>
-                <Route path="/gallery" element={<Gallery/>}/>
-                <Route path="/save-the-date" element={partyInfo.defconLevel > 0 ? <SaveTheDate/> : <Lost setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
-                <Route path="/engagement-party" element={partyInfo.defconLevel > 0 ? <EngagementParty/> : <Lost setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
-                <Route path="/faq" element={<Faq partyInfo={partyInfo} setRecPopup={SetRecPopup}/>}/>
-                <Route path="*" element={<Lost setLoginPopup={()=>{}} showLogin={false}/>}/>
+                <Route path="/" element={<Home setCurrentPage={SetCurrentPage} partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} />}/>
+                <Route path="/gallery" element={<Gallery setCurrentPage={SetCurrentPage}/>} />
+                <Route path="/save-the-date" element={partyInfo.defconLevel > 0 ? <SaveTheDate setCurrentPage={SetCurrentPage}/> : <Lost setCurrentPage={SetCurrentPage} setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
+                <Route path="/engagement-party" element={partyInfo.defconLevel > 0 ? <EngagementParty setCurrentPage={SetCurrentPage}/> : <Lost setCurrentPage={SetCurrentPage} setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
+                <Route path="/faq" element={<Faq setCurrentPage={SetCurrentPage} partyInfo={partyInfo} setRecPopup={SetRecPopup}/>}/>
+                <Route path="*" element={<Lost setCurrentPage={SetCurrentPage} setLoginPopup={()=>{}} showLogin={false}/>}/>
             </Routes>
-            <Footer/>
+            <Footer isEP={showAltFooter}/>
         </BrowserRouter>
     )
 }

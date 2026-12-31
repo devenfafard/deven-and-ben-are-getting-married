@@ -61,7 +61,7 @@
 {
     width: 100%;
     font-family: var(--fancy), system-ui;
-    font-size: var(--title-size);
+    font-size: var(--large-body-size);
 
     padding: 0 5% 1%;
 }

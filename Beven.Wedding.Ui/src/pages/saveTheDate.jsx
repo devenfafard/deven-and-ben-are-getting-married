@@ -3,8 +3,9 @@ import './saveTheDate.css';
 import Wave from '../components/wave.jsx';
 import InfoCard from "../components/infoCard.jsx";
 
-const SaveTheDate = () =>
+const SaveTheDate = ({setCurrentPage}) =>
 {
+    setCurrentPage("saveTheDate");
     useEffect(() => {
         window.scrollTo({top: 0 ,behavior: "instant"});
     }, [])

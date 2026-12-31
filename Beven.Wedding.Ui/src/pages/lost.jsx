@@ -4,8 +4,10 @@ import Elmo from "../assets/elmo.png";
 import './lost.css';
 import InfoCard from "../components/infoCard.jsx";
 
-const Lost = ({setLoginPopup, showLogin}) =>
+const Lost = ({setCurrentPage, setLoginPopup, showLogin}) =>
 {
+    setCurrentPage("lost");
+
     useEffect(() => {
         window.scrollTo({top: 0 ,behavior: "instant"});
     }, [])

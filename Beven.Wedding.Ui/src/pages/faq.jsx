@@ -3,8 +3,9 @@ import './faq.css';
 import Wave from '../components/wave.jsx';
 import NoImage from "../assets/no.png";
 
-const Faq = ({partyInfo, setRecPopup}) =>
+const Faq = ({setCurrentPage, partyInfo, setRecPopup}) =>
 {
+    setCurrentPage("faq");
     useEffect(() => {
         window.scrollTo({top: 0 ,behavior: "instant"});
     }, [])
