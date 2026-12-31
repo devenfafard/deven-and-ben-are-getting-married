@@ -17,6 +17,7 @@ import Lost from "./pages/lost.jsx";
 import LoginPopUp from "./components/loginPopUp.jsx";
 import RecoveryPopup from "./components/recoveryPopup.jsx";
 
+
 const Main = () =>
 {
     const [currentPage, setCurrentPage] = useState("home");

@@ -1,0 +1,30 @@
+.audio-float-btn {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 50;
+
+    width: 5rem;
+    height: 5rem;
+    border: 5px solid var(--gta-dark-blue);
+    border-radius: 999px;
+
+    display: grid;
+    place-items: center;
+    padding: 0;
+
+    background-color: var(--gta-yorange);
+    color: var(--gta-dark-light);
+    font-size: var(--large-body-size);
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.audio-float-btn:hover {
+    transform: translateY(-2px);
+}
+
+.audio-float-btn:active {
+    transform: scale(0.96);
+}

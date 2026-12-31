@@ -1,6 +1,7 @@
 import React, {useEffect} from "react";
 import './engagementParty.css';
 import Wave from '../components/wave.jsx';
+import Audio from "../components/audio.jsx";
 
 const EngagementParty = ({setCurrentPage}) =>
 {
@@ -14,6 +15,7 @@ const EngagementParty = ({setCurrentPage}) =>
     }, [])
     return (
         <div className="engagementParty">
+            <Audio/>
             <div className="engagementParty-landing"/>
 
             <div className="engagementParty-intro">
