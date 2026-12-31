@@ -5,19 +5,6 @@
     background: var(--gta-dark-gradient);
 }
 
-/*.footer
-{
-    background:  linear-gradient(var(--gta-dark-dark) 50%, var(--gta-dark-blue));
-    fill: var(--gta-dark-dark);
-}
-
-.footer-content
-{
-    background: var(--gta-pink-gradient);
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
-}*/
-
 .engagementParty h2
 {
     font-family: var(--gta-header), system-ui !important;

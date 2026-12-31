@@ -37,6 +37,12 @@
     width: 100%;
 }
 
+.home-content h2
+{
+    width: 100%;
+    padding-bottom: 2%;
+}
+
 @media screen and (min-width: 768px)
 {
     .home
@@ -48,8 +54,24 @@
         background-size: cover;
     }
 
+    .home-content h2
+    {
+        padding-bottom: 1%;
+    }
+
     .landing
     {
         height: 90vh !important;
+    }
+
+    .home-content h2
+    {
+        font-size: var(--big-size);
+        padding-bottom: 0%;
+    }
+
+    .home-content p
+    {
+        font-size: var(--large-body-size);
     }
 }

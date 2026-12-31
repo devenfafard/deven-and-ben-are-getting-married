@@ -77,11 +77,12 @@
 .submitButton
 {
     border-radius: 50px;
-    padding: 3%;
+    padding-left: 4%;
+    padding-right: 4%;
     margin: 2% 1% 2%;
-    width: 30%;
+    width: 100%;
     height: auto;
-    font-size: var(--smollest-size);
+    font-size: var(--medium-body-size);
     background-color: var(--black);
     color: var(--pure-white);
 }

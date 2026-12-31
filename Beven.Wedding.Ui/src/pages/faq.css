@@ -92,7 +92,8 @@ a
 {
     .faq-top
     {
-        padding: 5% 0;
+        padding-top: 10%;
+        padding-bottom: 5%;
     }
 
     .faq-line h1

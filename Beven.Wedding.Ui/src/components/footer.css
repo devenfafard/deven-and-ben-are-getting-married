@@ -35,7 +35,7 @@
 .footer-content-alt
 {
     margin-top: 0;
-    margin-bottom: 10%;
+    margin-bottom: 2%;
 
     background: var(--gta-pink-gradient);
     -webkit-text-fill-color: transparent;
@@ -45,6 +45,12 @@
 .footer p
 {
     color: var(--light-green);
+    font-size: var(--smollest-size);
+    font-family: var(--notfancy), system-ui;
+}
+
+.footer-alt p
+{
     font-size: var(--smollest-size);
     font-family: var(--notfancy), system-ui;
 }

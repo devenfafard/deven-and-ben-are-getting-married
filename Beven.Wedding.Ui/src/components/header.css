@@ -5,7 +5,9 @@
     height: 10%;
     display: flex;
 
-    font-size: var(--smollest-size);
+    padding-top: 1%;
+    padding-bottom: 1%;
+    font-size: var(--smoll-size);
 }
 
 .header-floating
@@ -80,21 +82,23 @@
     text-align: center;
     padding: 2px;
     margin: 1%;
+    font-size: var(--smoll-size);
 }
 
 .header-right button, .header-floating button
 {
     cursor: pointer;
-    font-size: var(--smollest-size);
+    font-size: var(--smoll-size);
     color: var(--black);
     text-shadow: var(--stole-this-glow-from-dustin);
+    padding-left: 0.5%;
+    padding-right: 0.5%;
 }
 
 .header-right p
 {
     font-family: var(--notfancy), system-ui;
     color: var(--red);
-    padding: 2px;
     margin: 1%;
 }
 
@@ -111,9 +115,10 @@
     height: 50px;
     border-radius: 50px;
     margin: 1%;
-    padding-left: 2%;
+    padding-left: 2%; !important;
     padding-right: 2%;
     color: var(--tan) !important;
     font-family: var(--notfancy), system-ui;
-    background-color: var(--red)
+    background-color: var(--red);
+    text-align: center;
 }
