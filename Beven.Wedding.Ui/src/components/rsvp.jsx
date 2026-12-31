@@ -157,9 +157,9 @@ const Rsvp = (
                 {status === "submitting" ? "SENDING..." : "SEND RSVP"}
             </button>
 
-            {status === "saved" && <p className="rsvp-status">RSVP saved.</p>}
+            {status === "saved" && <p className="rsvp-status">We got your RSVP! Check your email for your confirmation.</p>}
             {status === "error" && (
-                <p className="rsvp-status">Couldn't save your RSVP. Please try again.</p>
+                <p className="rsvp-status">Couldn't send your RSVP! Please try again.</p>
             )}
         </form>
     );
