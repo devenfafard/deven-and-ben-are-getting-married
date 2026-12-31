@@ -9,7 +9,7 @@ const Audio = () => {
         const audio = audioRef.current;
         if (!audio) return;
 
-        audio.volume = 0.25;
+        audio.volume = 0.15;
 
         let cancelled = false;
 
