@@ -1,0 +1,136 @@
+.rsvp-form
+{
+    width: 100%;
+    height: auto;
+    align-content: center;
+    background-color: transparent;
+    padding-bottom: 10%;
+}
+
+.rsvp-guest
+{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 1%;
+}
+
+.rsvp-toggle-group
+{
+    width: 100%;
+}
+
+.rsvp-toggle-btn
+{
+    border: 5px solid;
+    border-radius: 50px;
+    padding: 2%;
+    margin: 2% 1% 3%;
+    font-family: var(--notfancy), system-ui;
+}
+
+.rsvp-toggle-btn:hover
+{
+    opacity: 1;
+}
+
+.rsvp-toggle-btn:active
+{
+    transform: scale(0.97);
+}
+
+.rsvp-plus-one
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    text-align: center;
+}
+
+.rsvp-label
+{
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rsvp-input
+{
+    font-size: var(--large-body-size);
+    justify-content: center;
+    width: 60%;
+    height: auto;
+    padding: 4%;
+    margin: 10px 0;
+    border-radius: 50px;
+    background-color: var(--pure-white);
+    border: none;
+    font-family: var(--notfancy), system-ui;
+    outline: none;
+    transition: border-color 150ms ease;
+}
+
+.rsvp-submit-btn
+{
+    border: 5px solid;
+    border-radius: 50px;
+    padding: 5%;
+    margin: 2% 1% 3%;
+    font-family: var(--notfancy), system-ui;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: opacity 150ms ease, transform 120ms ease;
+}
+
+.rsvp-submit-btn:hover
+{
+    opacity: 0.92;
+}
+
+.rsvp-submit-btn:active
+{
+    transform: scale(0.98);
+}
+
+@media screen and (min-width: 768px)
+{
+
+    .rsvp-submit-btn
+    {
+        border: 5px solid;
+        border-radius: 50px;
+        padding: 2%;
+        margin: 2% 1% 3%;
+        font-family: var(--notfancy), system-ui;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: opacity 150ms ease, transform 120ms ease;
+    }
+
+    .rsvp-form
+    {
+        padding-bottom: 0%;
+    }
+
+    .rsvp-submit-btn
+    {
+        margin: 2% 1% 3%;
+        font-family: var(--notfancy), system-ui;
+        font-size: var(--large-body-size);
+    }
+
+    .rsvp-input
+    {
+        width: 40%;
+        padding: 2%;
+    }
+
+    .rsvp-toggle-btn
+    {
+        padding: 1%;
+        margin: 2% 1% 3%;
+    }
+}

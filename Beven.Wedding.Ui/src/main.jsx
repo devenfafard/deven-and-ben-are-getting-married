@@ -41,65 +41,64 @@ const Main = () =>
 
     const [partyInfo, setPartyInfo] = useState({
         defconLevel: 0,
-        safeDisplayName: ""
+        safeDisplayName: "",
+        rawPartyInfo: []
     });
 
     function SetPartyData(data)
     {
         console.log(data.map(p => p.FirstName).join(" & "))
 
+        console.log(data);
+
         setPartyInfo({
             safeDisplayName: data.map(p => p.FirstName).join(" & "),
-            defconLevel: data[0]["DefconLevel"], //TODO - update shape of backup
+            defconLevel: data[0]["DefconLevel"],
+            rawPartyInfo: data
         });
     }
-    async function onSubmitPasscode(code)
-    {
+    async function onSubmitPasscode(code) {
         setShowLoginLoader(true);
+        setLoginError(false);
 
         const req = new Request(
             "https://beven-wedding-fx-fsghcmcrgse2deby.westus2-01.azurewebsites.net/api/defcon",
             {
-                    method: "POST",
+                method: "POST",
+                headers: {
                     "Content-Type": "application/json",
-                    accept: "application/json",
-                    body: JSON.stringify({Data: code}),
-                }
+                    "Accept": "application/json",
+                },
+                body: JSON.stringify({ Data: code }),
+            }
         );
 
-        try
-        {
-            await fetch(req).then(response =>
-            {
-                if(response.ok)
-                {
-                    return response.json().then(data =>
-                    {
-                        if(data["Value"] === null || data["Value"]["Data"]["Result"].length < 1)
-                        {
-                            console.log(data["Value"]["Data"]["Result"]);
+        try {
+            const response = await fetch(req);
 
-                            setLoginError(true);
-                            setShowLoginLoader(false);
-                        }
-                        else
-                        {
-                            console.log("Data fetched successfully!");
+            if (!response.ok) {
+                throw new Error(response.statusText || `HTTP ${response.status}`);
+            }
 
-                            SetPartyData(data["Value"]["Data"]["Result"]);
-                            setLoginPopup(false);
-                        }
-                    });
-                }
-                else
-                {
-                    throw new Error(response.statusText);
-                }
-            });
-        }
-        catch(e)
-        {
-            console.log("Error fetching data: " + e)
+            const data = await response.json();
+            console.log("Passcode API response:", data);
+
+            const result = data?.Value ?? null;
+
+            if (!Array.isArray(result) || result.length < 1) {
+                setLoginError(true);
+                setShowLoginLoader(false);
+                return;
+            }
+
+            console.log("Data fetched successfully!");
+            SetPartyData(result);
+            setShowLoginLoader(false);
+            setLoginPopup(false);
+        } catch (e) {
+            console.error("Error fetching data:", e);
+            setLoginError(true);
+            setShowLoginLoader(false);
         }
     }
 
@@ -131,6 +130,7 @@ const Main = () =>
                 }
                 else
                 {
+                    console.log("API error:", response.status, data ?? rawText);
                     setShowRecSuccess(false);
                     setShowRecError(true);
 
@@ -196,7 +196,7 @@ const Main = () =>
                 <Route path="/" element={<Home setCurrentPage={SetCurrentPage} partyInfo={partyInfo} setLoginPopup={() => SetLoginPopup} />}/>
                 <Route path="/gallery" element={<Gallery setCurrentPage={SetCurrentPage}/>} />
                 <Route path="/save-the-date" element={partyInfo.defconLevel > 0 ? <SaveTheDate setCurrentPage={SetCurrentPage}/> : <Lost setCurrentPage={SetCurrentPage} setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
-                <Route path="/engagement-party" element={partyInfo.defconLevel > 0 ? <EngagementParty setCurrentPage={SetCurrentPage}/> : <Lost setCurrentPage={SetCurrentPage} setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
+                <Route path="/engagement-party" element={partyInfo.defconLevel > 0 ? <EngagementParty setCurrentPage={SetCurrentPage} partyMembers={partyInfo.rawPartyInfo}/> : <Lost setCurrentPage={SetCurrentPage} setLoginPopup={() => SetLoginPopup} showLogin={true}/>}/>
                 <Route path="/faq" element={<Faq setCurrentPage={SetCurrentPage} partyInfo={partyInfo} setRecPopup={SetRecPopup}/>}/>
                 <Route path="*" element={<Lost setCurrentPage={SetCurrentPage} setLoginPopup={()=>{}} showLogin={false}/>}/>
             </Routes>

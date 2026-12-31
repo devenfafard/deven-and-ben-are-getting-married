@@ -4,7 +4,7 @@ public static class RsvpMapper
 {
     public static RsvpEntity MapDataToEntity(RsvpData data)
     {
-        return new RsvpEntity
+        return new RsvpEntity(data.GroupAlias, data.FirstName)
         {
             FirstName      = data.FirstName,
             GroupAlias     = data.GroupAlias,

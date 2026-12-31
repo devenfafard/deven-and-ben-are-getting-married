@@ -138,6 +138,37 @@
     padding-bottom: 10%;
 }
 
+.engagementParty-rsvpContainer
+{
+    background:  linear-gradient(var(--gta-really-purple), var(--gta-really-purk));
+    fill: var(--gta-really-purple);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+
+    height: auto;
+    padding-bottom: 20%;
+}
+
+.engagementParty-rsvpContainer h2
+{
+    font-size: var(--big-size);
+    color: var(--gta-dark-dark);
+}
+
+.engagementParty-rsvpContainer p
+{
+    font-size: var(--large-body-size);
+    color: var(--gta-blue);
+}
+
+.engagementParty-rsvpContainer .rsvp-submit-btn
+{
+    color: var(--gta-really-purk);
+    background-color: var(--gta-dark-dark);
+}
+
 .engagementParty-neverBeenContainer
 {
     background:  linear-gradient(var(--gta-yorange), var(--gta-purk));
@@ -282,11 +313,23 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        padding-left: 15%;
-        padding-right: 15%;
-        padding-top: 5%;
-        padding-bottom: 10%;
+        padding: 5% 15% 10%;
         width: 100%;
         color: var(--gta-dark-dark);
+    }
+
+    .engagementParty-rsvpContainer h2
+    {
+        font-size: var(--header-size);
+    }
+
+    .engagementParty-rsvpContainer p
+    {
+        font-size: var(--less-big-size);
+    }
+
+    .engagementParty-rsvpContainer
+    {
+        padding-bottom: 5%;
     }
 }

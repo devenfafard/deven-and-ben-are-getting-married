@@ -2,17 +2,23 @@ import React, {useEffect} from "react";
 import './engagementParty.css';
 import Wave from '../components/wave.jsx';
 import Audio from "../components/audio.jsx";
+import Rsvp from "../components/rsvp.jsx";
 
-const EngagementParty = ({setCurrentPage}) =>
+const EngagementParty = ({setCurrentPage, partyMembers}) =>
 {
     setCurrentPage("engagementParty");
+
     const openTab = url => {
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    useEffect(() => {
+    useEffect(() =>
+    {
         window.scrollTo({top: 0 ,behavior: "instant"});
-    }, [])
+    },
+        []
+    )
+
     return (
         <div className="engagementParty">
             <Audio/>
@@ -47,8 +53,21 @@ const EngagementParty = ({setCurrentPage}) =>
                 </div>
             </div>
 
-            <div className="engagementParty-neverBeenContainer">
+            <div className="engagementParty-rsvpContainer">
                 <Wave/>
+                <Rsvp
+                    key={`${partyMembers?.[0]?.GroupAlias ?? "party"}-EngagementParty`}
+                    partyMembers={partyMembers}
+                    weddingEvent="EngagementParty"
+                    allowPlusOnes={false}
+                    pressedBgColor="var(--gta-dark)"
+                    pressedTextColor="var(--gta-yellow-text)"
+                    pressedBorderColor="var(--gta-yellow-text)"
+                />
+            </div>
+
+            <div className="engagementParty-neverBeenContainer">
+                <Wave isMirror={true}/>
                 <div className="engagementParty-neverBeenPanel">
                     <h2>NEW TO LEONIDA?</h2>
                     <h3>We got you covered. Check out the official Leonida state tourism page to learn about all the unique areas and characters that make the Goodtime State a place to remember.</h3>
