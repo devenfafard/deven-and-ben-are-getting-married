@@ -14,10 +14,9 @@ public static class EmailServices
     {
         _services = services;
 
-        _services.AddTransient<EmailOptionsValidator>();
-
         AddOptions(configuration);
-
+        
+        _services.AddTransient<EmailOptionsValidator>();
         _services.AddSingleton<EmailOperationClient>();
 
         return _services;

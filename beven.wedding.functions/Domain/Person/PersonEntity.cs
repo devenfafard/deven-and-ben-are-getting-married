@@ -24,13 +24,14 @@ public record PersonEntity : EntityBase
         RowKey       = firstName;
     }
 
-    public required string      FirstName   { get; init; } = Constants.InvalidString;
-    public required string      LastName    { get; init; } = Constants.InvalidString;
-    public required string      GroupAlias  { get; init; } = Constants.InvalidString;
-    public required DefconLevel DefconLevel { get; init; } = DefconLevel.Unknown;
+    public required string      FirstName        { get; init; } = BevenConstants.InvalidString;
+    public required string      LastName         { get; init; } = BevenConstants.InvalidString;
+    public required string      GroupAlias       { get; init; } = BevenConstants.InvalidString;
+    public required DefconLevel DefconLevel      { get; init; } = DefconLevel.Unknown;
+    public required bool        HasBeenOnboarded { get; init; }
 
     // Optional fields
-    public string EmailAddress   { get; init; } = Constants.InvalidString;
-    public string MailingAddress { get; init; } = Constants.InvalidString;
-    public string PhoneNumber    { get; init; } = Constants.InvalidString;
+    public string EmailAddress   { get; init; } = BevenConstants.InvalidString;
+    public string MailingAddress { get; init; } = BevenConstants.InvalidString;
+    public string PhoneNumber    { get; init; } = BevenConstants.InvalidString;
 }

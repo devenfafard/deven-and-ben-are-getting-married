@@ -7,6 +7,7 @@
   "functions": [
     "DefconHttpFunction",
     "RsvpHttpFunction",
-    "PasscodeHttpFunction"
+    "PasscodeHttpFunction",
+    "OnboardingHttpFunction"
   ]
 }

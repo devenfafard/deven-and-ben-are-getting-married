@@ -2,7 +2,7 @@
 
 namespace beven.wedding.functions.Infrastructure;
 
-public static class Constants
+public static class BevenConstants
 {
     public const  int            StartOfStream         = 0;
     public const  string         InvalidString         = "";
@@ -10,6 +10,8 @@ public static class Constants
     public static DateTime       InvalidDateTime       = new DateTime(1601, 1, 1);
     
     public static IEnumerable<string> InvalidStringEnumerable => [];
+
+    public const string OncePerDayAtMidnight = "0 0 * * *";
 
     // Error messages
     public const string NoSafeguardMessage = "Cannot determine safeguard from request body";

@@ -22,7 +22,7 @@ public class ApiResponse<T>
         Data = data
     };
     
-    public IEnumerable<string> Errors { get; init; } = Constants.InvalidStringEnumerable;
+    public IEnumerable<string> Errors { get; init; } = BevenConstants.InvalidStringEnumerable;
     
     public static ApiResponse<T> WithStatusCodeAndErrors(HttpStatusCode code, IEnumerable<string> errors) => new()
     {

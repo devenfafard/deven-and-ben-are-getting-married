@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Azure.Extensions.AspNetCore.Configuration.Secrets;
 using beven.wedding.functions.Functions.Defcon;
+using beven.wedding.functions.Functions.Onboarding;
 using beven.wedding.functions.Functions.Passcode;
 using beven.wedding.functions.Functions.Rsvp;
 using beven.wedding.functions.Infrastructure;
@@ -22,7 +23,7 @@ public static class Program
     {
         try
         {
-            Log.Information("====== Started {AppTitle} ======", Constants.AppTitle);
+            Log.Information("====== Started {AppTitle} ======", BevenConstants.AppTitle);
             
             TaskScheduler.UnobservedTaskException += Handle_UnobservedTaskException;
             var host = BuildHost();
@@ -33,11 +34,11 @@ public static class Program
         }
         catch (Exception exception)
         {
-            Log.Fatal(exception, "{AppTitle} terminated unexpectedly :( ", Constants.AppTitle);
+            Log.Fatal(exception, "{AppTitle} terminated unexpectedly :( ", BevenConstants.AppTitle);
         }
         finally
         {
-            Log.Information("====== Stopped {AppTitle} ======", Constants.AppTitle);
+            Log.Information("====== Stopped {AppTitle} ======", BevenConstants.AppTitle);
             
             GC.Collect();
             GC.WaitForPendingFinalizers();
@@ -79,7 +80,8 @@ public static class Program
                     .AddPasscodeServices()
                     .AddDefconServices()
                     .AddEmailServices(context.Configuration)
-                    .AddRsvpServices();
+                    .AddRsvpServices()
+                    .AddOnboardingServices();
             })
             .Build();
 }

@@ -25,15 +25,15 @@ public class DefconHttpFunction(ILogger<DefconHttpFunction> logger,
 
         await request.Body.CopyToAsync(memoryStream);
 
-        memoryStream.Position = Constants.StartOfStream;
+        memoryStream.Position = BevenConstants.StartOfStream;
 
         var deserializedSafeguardDto = await JsonSerializer.DeserializeAsync<SafeguardResponse>(memoryStream);
 
         if (deserializedSafeguardDto is null)
         {
-            logger.LogWarning(Constants.NoSafeguardMessage);
+            logger.LogWarning(BevenConstants.NoSafeguardMessage);
 
-            return BadRequestResponse([Constants.NoSafeguardMessage]);
+            return BadRequestResponse([BevenConstants.NoSafeguardMessage]);
         }
 
         var validationResult = await validator.ValidateAsync(deserializedSafeguardDto);

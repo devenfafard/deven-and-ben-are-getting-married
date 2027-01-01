@@ -22,9 +22,9 @@ public class RsvpHttpFunction(ILogger<RsvpHttpFunction> logger,
 
         if (deserializedRsvpResponse.IsNullObject)
         {
-            logger.LogWarning(Constants.InvalidRequestMessage);
+            logger.LogWarning(BevenConstants.InvalidRequestMessage);
 
-            return BadRequestResponse([Constants.InvalidRequestMessage]);
+            return BadRequestResponse([BevenConstants.InvalidRequestMessage]);
         }
 
         if (await ValidateAsync(deserializedRsvpResponse, request.FunctionContext) is (false, var errors))

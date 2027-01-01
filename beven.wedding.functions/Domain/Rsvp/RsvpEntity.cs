@@ -24,10 +24,10 @@ public record RsvpEntity : EntityBase
         RowKey       = firstName;
     }
 
-    public required string       FirstName      { get; init; } = Constants.InvalidString;
-    public required string       GroupAlias     { get; init; } = Constants.InvalidString;
+    public required string       FirstName      { get; init; } = BevenConstants.InvalidString;
+    public required string       GroupAlias     { get; init; } = BevenConstants.InvalidString;
     public required WeddingEvent WeddingEvent   { get; init; } = WeddingEvent.Unknown;
-    public required int          PlusOneCount   { get; init; } = Constants.InvalidInteger;
+    public required int          PlusOneCount   { get; init; } = BevenConstants.InvalidInteger;
     public required bool         AttendingEvent { get; init; }
-    public required DateTime     LastUpdated    { get; init; } = Constants.InvalidDateTime;
+    public required DateTime     LastUpdated    { get; init; } = BevenConstants.InvalidDateTime;
 }

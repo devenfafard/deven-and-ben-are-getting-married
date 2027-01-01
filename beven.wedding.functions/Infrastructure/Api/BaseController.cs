@@ -50,7 +50,7 @@ public class BaseController : ControllerBase
     {
         using var memoryStream = new MemoryStream();
         await requestData.Body.CopyToAsync(memoryStream);
-        memoryStream.Position = Constants.StartOfStream;
+        memoryStream.Position = BevenConstants.StartOfStream;
 
         return await JsonSerializer.DeserializeAsync<TObject>(memoryStream, Options);
     }

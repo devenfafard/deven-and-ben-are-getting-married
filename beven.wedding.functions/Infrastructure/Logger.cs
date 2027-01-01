@@ -11,15 +11,15 @@ public static class Logger
 
    public static LoggerConfiguration Configure()
    {
-      var configuration = Constants.IsProduction
+      var configuration = BevenConstants.IsProduction
          ? new ConfigurationBuilder()
-            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.InvalidString)
+            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? BevenConstants.InvalidString)
             .AddJsonFile($"{ConfigurationFile}.json", Required)
             .Build()
          : new ConfigurationBuilder()
-            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? Constants.InvalidString)
+            .SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? BevenConstants.InvalidString)
             .AddJsonFile($"{ConfigurationFile}.json", Required)
-            .AddJsonFile($"{ConfigurationFile}.{Constants.CurrentEnvironment}.json", Required)
+            .AddJsonFile($"{ConfigurationFile}.{BevenConstants.CurrentEnvironment}.json", Required)
             .Build();
       
       return new LoggerConfiguration().ReadFrom.Configuration(configuration);

@@ -10,7 +10,7 @@ public class SafeguardResponseValidator: AbstractValidator<SafeguardResponse>
         RuleFor(static s => s.Data)
             .NotEmpty()
             .WithMessage("Safeguard cannot be a empty string")
-            .Matches(Constants.OnlyAlphanumericCharactersRegex)
+            .Matches(BevenConstants.OnlyAlphanumericCharactersRegex)
             .WithMessage("Safeguard may only contain alphanumeric characters");
     }
 }

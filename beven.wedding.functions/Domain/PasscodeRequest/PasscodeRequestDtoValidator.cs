@@ -12,13 +12,13 @@ public class PasscodeRequestDtoValidator : AbstractValidator<PasscodeRequestDto>
         RuleFor(static r => r.FirstName)
             .NotEmpty()
             .WithMessage("First name cannot be a empty string")
-            .Matches(Constants.OnlyAlphanumericCharactersRegex)
+            .Matches(BevenConstants.OnlyAlphanumericCharactersRegex)
             .WithMessage("First name  may only contain alphanumeric characters");
         
         RuleFor(static r => r.LastName)
             .NotEmpty()
             .WithMessage("Last name cannot be a empty string")
-            .Matches(Constants.OnlyAlphanumericCharactersRegex)
+            .Matches(BevenConstants.OnlyAlphanumericCharactersRegex)
             .WithMessage("Last name  may only contain alphanumeric characters");
     }
 }

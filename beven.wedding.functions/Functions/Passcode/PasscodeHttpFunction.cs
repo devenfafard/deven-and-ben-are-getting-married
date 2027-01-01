@@ -24,9 +24,9 @@ public class PasscodeHttpFunction(ILogger<PasscodeHttpFunction> logger,
 
         if (deserializedPasscodeResponse.IsNullObject)
         {
-            logger.LogWarning(Constants.InvalidRequestMessage);
+            logger.LogWarning(BevenConstants.InvalidRequestMessage);
 
-            return BadRequestResponse([Constants.InvalidRequestMessage]);
+            return BadRequestResponse([BevenConstants.InvalidRequestMessage]);
         }
 
         if (await ValidateAsync(deserializedPasscodeResponse, request.FunctionContext) is (false, var errors)) return BadRequestResponse(errors);
