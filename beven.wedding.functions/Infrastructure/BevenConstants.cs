@@ -11,7 +11,7 @@ public static class BevenConstants
     
     public static IEnumerable<string> InvalidStringEnumerable => [];
 
-    public const string OncePerDayAtMidnight = "0 0 * * *";
+    public const string OncePerDayAtMidnight = "0 0 0 * * *";
 
     // Error messages
     public const string NoSafeguardMessage = "Cannot determine safeguard from request body";
